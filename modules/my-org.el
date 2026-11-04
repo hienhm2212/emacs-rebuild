@@ -10,7 +10,6 @@
 ;;   journal.org  devlog, Year > Month > Day
 ;;   projects/    one file per project with a status (my-org-projects.el)
 ;;   notes/       one file per note (denote)
-;; Work lives in ~/work-org/ (inbox.org, projects/), outside this repo.
 ;;; Code:
 
 (defvar my/org-dir (expand-file-name "~/org/")

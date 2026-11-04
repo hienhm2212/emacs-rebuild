@@ -52,16 +52,6 @@ git add -A && git commit -m "init notes" && git push
 #+end_src
 Làm y hệt trên cả MacBook và laptop công ty.
 
-** Việc công ty để riêng
-- =~/work-org/= trên laptop công ty, *không* phải git repo cá nhân,
-  không bao giờ push lên GitHub của bạn.
-- Tạo project công việc bằng =SPC n P= rồi trả lời =y= ("Work project?"):
-  file nằm ở =~/work-org/projects/=.
-- *Cẩn thận:* inbox (=SPC n c t=) và devlog (=SPC n c j=) nằm trong =~/org=,
-  nên sẽ được push lên GitHub. Ở công ty, chi tiết công việc (tên khách hàng,
-  log, số liệu, secret) ghi vào project công việc: =SPC n c p= (task),
-  =SPC n c L= (log). Devlog chỉ ghi chung chung ("fix bug export CSV").
-
 ** Đồng bộ
 - =SPC n g=: lưu mọi file Org, commit, =pull --rebase=, push. Bấm cuối ngày
   và trước khi chuyển máy.
@@ -226,7 +216,8 @@ với 3 dòng: *Chọn gì*, *Vì sao*, *Đã cân nhắc gì khác*.
 - *Quá nhiều =NEXT=.* Mỗi project 1–2 cái. Còn lại để =TODO=.
 - *Tiêu đề note mơ hồ.* Một tháng sau không tìm ra.
 - *Quên sync.* Sang máy kia thấy thiếu note → =SPC n g= mỗi tối.
-- *Chi tiết công việc lọt vào repo cá nhân.* Xem [[*Việc công ty để riêng][Việc công ty để riêng]].
+- *Ghi secret vào note.* Mọi thứ trong =~/org= được push lên GitHub: không
+  ghi mật khẩu, token, API key.
 
 * Bảng phím
 | Việc                       | Phím (meow)           | Không meow            |

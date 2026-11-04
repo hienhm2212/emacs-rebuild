@@ -3,13 +3,11 @@
 ;; One Org file per project, like an Inkdrop notebook, with a status line
 ;; like an Inkdrop note status:
 ;;
-;;   ~/org/projects/        personal + learning (synced with ~/org's git repo)
-;;   ~/work-org/projects/   work, kept out of the personal repo
-;;   .../archive/           finished projects, out of the agenda
+;;   ~/org/projects/          one file per project (synced with ~/org's git repo)
+;;   ~/org/projects/archive/  finished projects, out of the agenda
 ;;
 ;; A project file:
 ;;   #+title: shop-api
-;;   #+filetags: :work:
 ;;   #+STATUS: active          active | hold | done | dropped
 ;;   * Context  * Tasks  * Decisions  * Log
 ;;
@@ -19,17 +17,12 @@
 
 (require 'seq)
 
-(defvar my/work-org-dir (expand-file-name "~/work-org/")
-  "Root for work Org files. Not inside `my/org-dir', so never synced with it.")
-
 (defconst my/org-project-statuses '("active" "hold" "done" "dropped")
   "Project states, in the order the project list shows them.")
 
-(defun my/org-project-dirs (&optional archive)
-  "Project directories (personal, work); ARCHIVE non-nil gives their archives."
-  (mapcar (lambda (root)
-            (expand-file-name (if archive "projects/archive/" "projects/") root))
-          (list my/org-dir my/work-org-dir)))
+(defun my/org-project-dir (&optional archive)
+  "Project directory; ARCHIVE non-nil gives its archive."
+  (my/org-file (if archive "projects/archive/" "projects/")))
 
 (defun my/org-project-status (file)
   "Status of project FILE, read from its #+STATUS: line (default \"active\")."
@@ -44,19 +37,18 @@
   (seq-mapcat (lambda (dir)
                 (when (file-directory-p dir)
                   (directory-files dir t "\\.org\\'")))
-              (append (my/org-project-dirs)
-                      (when archive (my/org-project-dirs t)))))
+              (cons (my/org-project-dir)
+                    (when archive (list (my/org-project-dir t))))))
 
 (defun my/org-update-agenda-files ()
-  "Agenda = inbox, tasks, journal, work inbox + every live project file.
+  "Agenda = inbox, tasks, journal + every live project file.
 Archived projects drop out; missing files are skipped (no prompts)."
   (interactive)
   (setq org-agenda-files
         (seq-filter #'file-exists-p
                     (append (list (my/org-file "inbox.org")
                                   (my/org-file "tasks.org")
-                                  (my/org-file "journal.org")
-                                  (expand-file-name "inbox.org" my/work-org-dir))
+                                  (my/org-file "journal.org"))
                             (my/org-project-files)))))
 
 (defun my/org-project--candidates (&optional archive files)
@@ -65,13 +57,11 @@ FILES defaults to every project file (with ARCHIVE, archived ones too)."
   (let ((rows (mapcar (lambda (file)
                         (list (my/org-project-status file)
                               (file-name-base file)
-                              (if (string-prefix-p (expand-file-name my/work-org-dir) file)
-                                  "work" "personal")
                               file))
                       (or files (my/org-project-files archive)))))
     (mapcar (lambda (row)
-              (cons (format "%-8s %-28s %s" (nth 0 row) (nth 1 row) (nth 2 row))
-                    (nth 3 row)))
+              (cons (format "%-8s %s" (nth 0 row) (nth 1 row))
+                    (nth 2 row)))
             (sort rows (lambda (a b)
                          (< (or (seq-position my/org-project-statuses (car a)) 9)
                             (or (seq-position my/org-project-statuses (car b)) 9)))))))
@@ -87,12 +77,11 @@ FILES defaults to every project file (with ARCHIVE, archived ones too)."
   (interactive "P")
   (find-file (my/org-project--read "Project: " archive)))
 
-(defun my/org-project-new (name work)
-  "Create project NAME, under work if WORK is non-nil, and open it."
-  (interactive (list (read-string "Project name: ")
-                     (y-or-n-p "Work project (kept in ~/work-org)? ")))
+(defun my/org-project-new (name)
+  "Create project NAME in ~/org/projects/ and open it."
+  (interactive (list (read-string "Project name: ")))
   (let* ((slug (replace-regexp-in-string "[^a-z0-9]+" "-" (downcase (string-trim name))))
-         (dir (nth (if work 1 0) (my/org-project-dirs)))
+         (dir (my/org-project-dir))
          (file (expand-file-name (concat slug ".org") dir)))
     (when (string-empty-p (string-trim slug "-+" "-+"))
       (user-error "Project name needs letters or digits"))
@@ -100,8 +89,7 @@ FILES defaults to every project file (with ARCHIVE, archived ones too)."
       (user-error "Project already exists: %s" file))
     (make-directory dir t)
     (with-temp-file file
-      (insert (format "#+title: %s\n#+filetags: :%s:\n#+STATUS: active\n\n"
-                      name (if work "work" "personal"))
+      (insert (format "#+title: %s\n#+STATUS: active\n\n" name)
               "* Context\n"
               "* Tasks\n"
               "* Decisions\n"

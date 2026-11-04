@@ -38,7 +38,6 @@ Một ngày làm việc mẫu: [[file:daily-workflow.org][daily-workflow.org]].
   - [ ] Tạo =inbox.org=, =tasks.org=, =journal.org= trong =~/org/=
         (file rỗng cũng được).
   - [ ] Trong =tasks.org= tạo hai mục: =* Personal= và =* Learning=.
-  - [ ] Tạo =~/work-org/= (KHÔNG đưa vào repo =~/org=).
   - [ ] Khởi động lại Emacs, mở dashboard (=C-c o h=): phần Agenda xuất hiện.
 - Kiểm tra :: =C-h v org-agenda-files= liệt kê đúng các file trên.
 
@@ -108,7 +107,7 @@ Một ngày làm việc mẫu: [[file:daily-workflow.org][daily-workflow.org]].
   | Bắt đầu review tuần    | =C-c n w= (=SPC n w=) |
   | Đồng bộ =~/org=        | =C-c n g= (=SPC n g=) |
 - Bài tập ::
-  - [ ] Tạo đủ project đang làm (công việc thì trả lời =y= để vào =~/work-org=).
+  - [ ] Tạo đủ project đang làm (=SPC n P=).
   - [ ] Điền =* Context= mỗi project: repo, link, người liên quan, cách chạy.
   - [ ] Ghi một quyết định vào =* Decisions=: làm gì và *tại sao*.
   - [ ] Họp hoặc điều tra xong: =C-c n c L= ghi vào =* Log= của project.
