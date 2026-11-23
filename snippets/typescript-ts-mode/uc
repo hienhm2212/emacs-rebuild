@@ -1,7 +1,0 @@
-# -*- mode: snippet -*-
-# name: useCallback
-# key: uc
-# --
-const ${1:handleClick} = useCallback(($2) => {
-  $0
-}, [$3]);

@@ -1,5 +1,0 @@
-# -*- mode: snippet -*-
-# name: useMemo
-# key: um
-# --
-const ${1:value} = useMemo(() => $2, [$3]);

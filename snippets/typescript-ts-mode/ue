@@ -1,7 +1,0 @@
-# -*- mode: snippet -*-
-# name: useEffect
-# key: ue
-# --
-useEffect(() => {
-  $0
-}, [$1]);
