@@ -24,6 +24,7 @@
 | 0.2 C compiler (tree-sitter grammars) | Xcode CLT (done) | `sudo apt install build-essential` |
 | 0.2 ripgrep | done | `sudo apt install ripgrep` |
 | 0.2 aspell (flyspell) | `brew install aspell` (done) | `sudo apt install aspell aspell-en` |
+| 0.2 gnupg (encrypted ~/.authinfo.gpg, 6.3) | `brew install gnupg` | `sudo apt install gnupg` |
 | 0.3 Language servers, debuggers (5.10) | brew / npm / gem / dotnet | apt / npm / gem / dotnet |
 | 0.4 Nerd Font (JetBrainsMono + Symbols) | done | unzip into `~/.local/share/fonts`, then `fc-cache -f` |
 
@@ -108,6 +109,11 @@
 - Avy: jump to visible text
 - imenu through `consult-imenu`
 
+## 3.3 Act on results, bulk edit (done)
+- embark: actions on the thing at point or the current candidate (`C-.`, `C-c x` in TUI)
+- embark-consult: export Consult results (e.g. `M-s r` ripgrep) to a buffer
+- wgrep: edit that buffer, save to change every file
+
 # 4 Editing
 
 ## 4.1 Indent guides (done)
@@ -189,18 +195,33 @@ Built-in tree-sitter modes unless noted.
 | Bash | bash-ts-mode | bash-language-server | | |
 | Markdown | markdown-mode (package; gfm-mode for READMEs). Not markdown-ts-mode: experimental, can crash | | | |
 | SQL | sql-mode | | | |
+| Python | python-ts-mode | basedpyright | debugpy | ruff: format (apheleia) + lint (flymake-ruff) |
+| Dockerfile | dockerfile-ts-mode | | | |
+| Terraform / HCL | terraform-mode (package) | terraform-ls | | |
+| Makefile | makefile-gmake-mode | | | |
+| GitHub Actions / Kubernetes YAML | yaml-ts-mode | yaml-language-server with schemas | | |
 | Rust | rust-ts-mode | rust-analyzer | codelldb | |
 
 ## 5.11 HTTP requests (done)
 - verb: send HTTP requests from Org files
 
+## 5.12 Remote files (done)
+- TRAMP (built in): `/ssh:host:/path`, `/sudo::/etc/hosts`, `C-x x @` re-open as root (Emacs 31)
+- Speed: no lock files or VC checks on remote files, reuse ssh connections
+
 # 6 Tools
 
 ## 6.1 Git (done)
 - magit
+- forge: GitHub/GitLab issues and PRs inside Magit (token from 6.3)
+- diff-hl: changed lines in the fringe (margin in TUI), jump between changes
 
 ## 6.2 Terminal (done)
 - eat: terminal inside Emacs
+
+## 6.3 Secrets (done)
+- auth-source (built in) reads tokens from encrypted `~/.authinfo.gpg`; never put tokens in the config
+- GPG passphrase asked in the minibuffer (works in TUI)
 
 # 7 Org
 

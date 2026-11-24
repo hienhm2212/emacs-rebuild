@@ -55,7 +55,11 @@
   (setq ispell-program-name "aspell"
         flyspell-use-meta-tab nil)      ; keep C-M-i for completion
   (add-hook 'text-mode-hook #'flyspell-mode)
-  (add-hook 'prog-mode-hook #'flyspell-prog-mode))
+  (add-hook 'prog-mode-hook #'flyspell-prog-mode)
+  ;; Leave C-. and C-; to Embark.  Correct a word with M-$ instead.
+  (with-eval-after-load 'flyspell
+    (keymap-unset flyspell-mode-map "C-." t)
+    (keymap-unset flyspell-mode-map "C-;" t)))
 
 (provide 'lf-editing)
 ;;; lf-editing.el ends here

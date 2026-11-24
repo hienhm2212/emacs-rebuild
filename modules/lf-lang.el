@@ -14,6 +14,27 @@
   :mode (("\\.md\\'" . markdown-mode)
          ("README\\.md\\'" . gfm-mode)))     ; GitHub-flavored for READMEs
 
+;; Makefiles: GNU make syntax (macOS defaults to BSD make mode).
+(add-to-list 'auto-mode-alist '("[Mm]akefile\\'" . makefile-gmake-mode))
+(add-to-list 'auto-mode-alist '("\\.mk\\'" . makefile-gmake-mode))
+
+;; Terraform / HCL (no built-in mode).
+(use-package terraform-mode
+  :ensure t)
+
+;; Ruff lint errors next to basedpyright's (Eglot runs one server per
+;; buffer).  Skipped when ruff isn't installed.
+(use-package flymake-ruff
+  :ensure t
+  :commands flymake-ruff-load)
+
+(defun lf-ruff-maybe-enable ()
+  "Turn on Ruff diagnostics in Python buffers when ruff is available."
+  (when (and (derived-mode-p 'python-base-mode) (executable-find "ruff"))
+    (flymake-ruff-load)))
+
+(add-hook 'eglot-managed-mode-hook #'lf-ruff-maybe-enable)
+
 ;; ERB templates.
 (use-package web-mode
   :ensure t

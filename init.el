@@ -17,6 +17,7 @@
 (require 'lf-env)
 (require 'lf-prog)
 (require 'lf-lang)
+(require 'lf-remote)
 (require 'lf-tools)
 (require 'lf-dired)
 (require 'lf-org)

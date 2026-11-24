@@ -48,13 +48,24 @@
           typescript-ts-mode tsx-ts-mode js-ts-mode
           csharp-ts-mode
           html-ts-mode css-ts-mode json-ts-mode
-          yaml-ts-mode bash-ts-mode rust-ts-mode)
+          yaml-ts-mode bash-ts-mode rust-ts-mode
+          python-ts-mode terraform-mode)
          . eglot-ensure)
   :config
   (setq eglot-autoshutdown t)                   ; stop server with last buffer
   ;; Pin the servers from the spec where Eglot would offer a choice.
   (add-to-list 'eglot-server-programs '((ruby-mode ruby-ts-mode) "ruby-lsp"))
   (add-to-list 'eglot-server-programs '((csharp-mode csharp-ts-mode) "csharp-ls"))
+  (add-to-list 'eglot-server-programs
+               '((python-mode python-ts-mode) "basedpyright-langserver" "--stdio"))
+  (add-to-list 'eglot-server-programs '(terraform-mode "terraform-ls" "serve"))
+  ;; YAML: schemas from SchemaStore (GitHub Actions, compose, ...), and
+  ;; Kubernetes for manifests in k8s/ or kubernetes/ folders or *.k8s.yaml.
+  (setq-default eglot-workspace-configuration
+                '(:yaml (:schemaStore (:enable t)
+                         :schemas (:kubernetes ["**/k8s/**/*.yaml"
+                                                "**/kubernetes/**/*.yaml"
+                                                "*.k8s.yaml"]))))
   ;; Emacs 31 opens .html in mhtml-ts-mode (derived from html-ts-mode).
   (add-to-list 'eglot-server-programs
                '(((html-ts-mode :language-id "html")
@@ -98,7 +109,9 @@
   :ensure t
   :config
   (setf (alist-get 'ruby-mode apheleia-mode-alist) 'rubocop
-        (alist-get 'ruby-ts-mode apheleia-mode-alist) 'rubocop)
+        (alist-get 'ruby-ts-mode apheleia-mode-alist) 'rubocop
+        (alist-get 'python-mode apheleia-mode-alist) 'ruff
+        (alist-get 'python-ts-mode apheleia-mode-alist) 'ruff)
   (apheleia-global-mode 1))
 
 ;;;; Debugging
