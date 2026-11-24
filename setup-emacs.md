@@ -117,57 +117,57 @@
 ## 4.4 Multiple cursors (done)
 - multiple-cursors
 
-## 4.5 Move and duplicate lines
+## 4.5 Move and duplicate lines (done)
 - move-text: `M-<up>` / `M-<down>` move the line or region
 - `duplicate-dwim` (built in): duplicate the line or region
 
-## 4.6 Snippets
+## 4.6 Snippets (done)
 - yasnippet + yasnippet-snippets (Eglot uses yasnippet to expand LSP snippets)
 
-## 4.7 Spell check
+## 4.7 Spell check (done)
 - flyspell (built in) with aspell
 - `flyspell-mode` in text buffers, `flyspell-prog-mode` in code (comments and strings only)
 
 # 5 Programming
 
-## 5.0 Environment
+## 5.0 Environment (done)
 - exec-path-from-shell: GUI Emacs gets the shell's PATH
 - envrc: per-project environment (direnv / mise)
 
-## 5.1 Tree-sitter
+## 5.1 Tree-sitter (done)
 - Built in (Emacs 31): `treesit-enabled-modes` t, `treesit-auto-install-grammar` 'ask
 
-## 5.2 Code completion
+## 5.2 Code completion (done)
 - corfu: completion popup (works in TUI on Emacs 31)
 - cape: extra completion sources (files, dabbrev, ...)
 - nerd-icons-corfu: icons in the popup
 
-## 5.3 LSP
+## 5.3 LSP (done)
 - eglot (built in)
 - Keys under `C-c e`: rename, code actions, format (`C-c l` stays Org store-link)
 
-## 5.4 Jump to definition
+## 5.4 Jump to definition (done)
 - xref (built in, fed by Eglot): `M-.` definition, `M-?` references, `M-,` back
 - consult-xref for the results list
 
-## 5.5 Docs
+## 5.5 Docs (done)
 - eldoc (built in): signature/doc in the echo area
 - `C-h .`: full doc at point
 - helpful: richer Emacs help pages
 
-## 5.6 Diagnostics
+## 5.6 Diagnostics (done)
 - flymake (built in, fed by Eglot)
 
-## 5.7 Formatting
+## 5.7 Formatting (done)
 - apheleia: format on save (prettier, gofmt, rubocop, csharpier, ...)
 
-## 5.8 Debugging
+## 5.8 Debugging (done)
 - dape (debug adapter client)
 
-## 5.9 Projects
+## 5.9 Projects (done)
 - project.el (built in, `C-x p`)
 
-## 5.10 Languages
+## 5.10 Languages (done)
 Built-in tree-sitter modes unless noted.
 
 | Language | Mode | LSP server | Debugger | Extras |
@@ -176,7 +176,7 @@ Built-in tree-sitter modes unless noted.
 | Ruby / Rails | ruby-ts-mode | ruby-lsp | rdbg | inf-ruby, rspec-mode |
 | TypeScript / TSX / JS | typescript-ts-mode, tsx-ts-mode, js-ts-mode | typescript-language-server | js-debug | flymake-eslint |
 | C# | csharp-ts-mode | csharp-ls | netcoredbg | |
-| HTML | html-ts-mode | vscode-html-language-server | | emmet-mode |
+| HTML | mhtml-ts-mode (Emacs 31 default; derived from html-ts-mode) | vscode-html-language-server | | emmet-mode |
 | ERB templates | web-mode (package) | | | emmet-mode |
 | CSS | css-ts-mode | vscode-css-language-server | | |
 | JSON | json-ts-mode | vscode-json-language-server | | |
@@ -186,15 +186,15 @@ Built-in tree-sitter modes unless noted.
 | SQL | sql-mode | | | |
 | Rust | rust-ts-mode | rust-analyzer | codelldb | |
 
-## 5.11 HTTP requests
+## 5.11 HTTP requests (done)
 - verb: send HTTP requests from Org files
 
 # 6 Tools
 
-## 6.1 Git
+## 6.1 Git (done)
 - magit
 
-## 6.2 Terminal
+## 6.2 Terminal (done)
 - eat: terminal inside Emacs
 
 # 7 Org
@@ -203,7 +203,7 @@ Workflow: capture everything into the inbox, process the inbox every day before
 opening Jira, work from the "Today" agenda. Jira stays the source of truth for
 ticket status; Org holds my next steps and notes.
 
-## 7.0 Files and basics
+## 7.0 Files and basics (done; Mac iCloud link still to do)
 - `org-directory`: `~/org` on both machines
   - Mac: `~/org` is a link to beorg's iCloud folder (iPhone sync)
   - Linux (work): plain `~/org`, never synced anywhere
@@ -217,51 +217,51 @@ ticket status; Org holds my next steps and notes.
 - `global-auto-revert-mode`: reload files changed outside Emacs (iPhone edits)
 - Keys: `C-c a` agenda, `C-c c` capture, `C-c l` store link
 
-## 7.1 Look
+## 7.1 Look (done)
 - org-modern: headings, TODO labels, tags, tables, code blocks
 - org-appear: show emphasis markers only when the cursor is on them
 
-## 7.2 Task states
+## 7.2 Task states (done)
 - `TODO` `NEXT` `WAIT` | `DONE` `CANCELLED`
 - Ask for a note when moving to `WAIT` or `CANCELLED`; record a timestamp on `DONE`
 - iPhone: enter the same states in beorg's settings
 
-## 7.3 Refile
+## 7.3 Refile (done)
 - Targets: the area headings and their children in `tasks.org`
 - Pick the target with Vertico (full outline path)
 
-## 7.4 Capture (`C-c c`)
+## 7.4 Capture (`C-c c`) (done)
 - `t` Task -> `inbox.org`
 - `j` Jira ticket -> `tasks.org` > Maintainer; asks for the key, adds the `jira:` link and a NEXT step
 - `d` Devlog -> `journal.org`, today's date
 - `m` Meeting -> `journal.org`, today's date
 - `n` Note -> new Denote note
 
-## 7.5 Agenda
+## 7.5 Agenda (done)
 - Agenda files: `inbox.org`, `tasks.org`
 - "Today" view (`C-c a d`), in order:
   1. Inbox items to process
   2. Today: deadlines and scheduled tasks
   3. NEXT tasks
 
-## 7.6 Inbox nudge
+## 7.6 Inbox nudge (done)
 - Every day at 10:00, a desktop notification if `inbox.org` has items
 - macOS: native notification; Linux: desktop notification (built-in `notifications`)
 - Emacs stays open all day, so a timer inside Emacs is enough
 
-## 7.7 Notes
+## 7.7 Notes (done)
 - denote (v4) + consult-denote, notes in `~/org/notes/`
 - Keyword `runbook` for procedures: steps, links to scripts in their git repos, runnable shell blocks
 
-## 7.8 Jira
+## 7.8 Jira (done)
 - `jira:` link type: `[[jira:OPS-123]]` opens the ticket in the browser (base URL set at this step)
 - ox-jira: export Org text to Jira markup for comments and descriptions
 
-## 7.9 Code blocks
+## 7.9 Code blocks (done)
 - Org Babel: shell, Python, Ruby, JS, SQL
 
-## 7.10 Export
+## 7.10 Export (done)
 - Built-in HTML and Markdown export
 
-## 7.11 Archive
+## 7.11 Archive (done)
 - Archive finished tasks from `tasks.org` to `archive/`

@@ -14,6 +14,11 @@
 (require 'lf-completion)
 (require 'lf-navigation)
 (require 'lf-editing)
+(require 'lf-env)
+(require 'lf-prog)
+(require 'lf-lang)
+(require 'lf-tools)
+(require 'lf-org)
 
 (provide 'init)
 ;;; init.el ends here

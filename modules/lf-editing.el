@@ -1,7 +1,8 @@
 ;;; lf-editing.el --- Editing aids -*- lexical-binding: t; -*-
 
 ;;; Commentary:
-;; Indent guides, rainbow delimiters, whitespace, multiple cursors.
+;; Indent guides, rainbow delimiters, whitespace, multiple cursors,
+;; move/duplicate lines, snippets, spell check.
 
 ;;; Code:
 
@@ -28,6 +29,33 @@
   (keymap-global-set (concat lf-leader-key " m n") #'mc/mark-next-like-this)
   (keymap-global-set (concat lf-leader-key " m p") #'mc/mark-previous-like-this)
   (keymap-global-set (concat lf-leader-key " m a") #'mc/mark-all-like-this))
+
+;; Move the line or region with M-<up> / M-<down>.
+(use-package move-text
+  :ensure t
+  :config
+  (move-text-default-bindings))
+
+;; Duplicate the line or region (built in).
+(keymap-global-set (concat lf-leader-key " d") #'duplicate-dwim)
+
+;; Snippets.  Eglot also uses yasnippet to expand LSP snippets.
+(use-package yasnippet
+  :ensure t
+  :config
+  (yas-global-mode 1))
+
+(use-package yasnippet-snippets
+  :ensure t
+  :after yasnippet)
+
+;; Spell check with aspell.  Code: only comments and strings.
+;; Skipped when aspell isn't installed.
+(when (executable-find "aspell")
+  (setq ispell-program-name "aspell"
+        flyspell-use-meta-tab nil)      ; keep C-M-i for completion
+  (add-hook 'text-mode-hook #'flyspell-mode)
+  (add-hook 'prog-mode-hook #'flyspell-prog-mode))
 
 (provide 'lf-editing)
 ;;; lf-editing.el ends here
