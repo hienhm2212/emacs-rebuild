@@ -15,7 +15,7 @@
 - Always prefer built-in options. Add a package only when the built-in is clearly worse.
 - Check Emacs 31 NEWS (`C-h n`) for new built-ins before picking a package or setting.
 
-# 0 Prerequisites (Mac done except aspell; Ubuntu not checked)
+# 0 Prerequisites (Mac done; Ubuntu not checked)
 
 | Need | macOS (personal) | Ubuntu (work) |
 |---|---|---|
@@ -23,7 +23,7 @@
 | 0.2 git | done | `sudo apt install git` |
 | 0.2 C compiler (tree-sitter grammars) | Xcode CLT (done) | `sudo apt install build-essential` |
 | 0.2 ripgrep | done | `sudo apt install ripgrep` |
-| 0.2 aspell (flyspell) | `brew install aspell` | `sudo apt install aspell aspell-en` |
+| 0.2 aspell (flyspell) | `brew install aspell` (done) | `sudo apt install aspell aspell-en` |
 | 0.3 Language servers, debuggers (5.10) | brew / npm / gem / dotnet | apt / npm / gem / dotnet |
 | 0.4 Nerd Font (JetBrainsMono + Symbols) | done | unzip into `~/.local/share/fonts`, then `fc-cache -f` |
 
@@ -270,3 +270,21 @@ ticket status; Org holds my next steps and notes.
 
 ## 7.11 Archive (done)
 - Archive finished tasks from `tasks.org` to `archive/`
+
+# 8 Dired
+
+## 8.0 Basics (done)
+- Listing: human-readable sizes, folders first (`-alh --group-directories-first`; macOS uses `gls` from coreutils)
+- `dired-dwim-target`: copy/move to the other Dired window
+- One Dired buffer at a time; auto-refresh listings
+- Delete to trash; recursive copy without asking, recursive delete asks once
+- Details hidden by default (`(` toggles)
+- wdired (built in): `C-x C-q` edit names, `C-c C-c` apply
+- `C-x C-j`: Dired at the current file
+
+## 8.1 Look (done)
+- nerd-icons-dired: file-type icons
+- diredfl: colors for file types, permissions, dates
+
+## 8.2 Tree view (done)
+- dired-subtree: `TAB` expands a folder in place

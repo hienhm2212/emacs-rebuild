@@ -18,6 +18,7 @@
 (require 'lf-prog)
 (require 'lf-lang)
 (require 'lf-tools)
+(require 'lf-dired)
 (require 'lf-org)
 
 (provide 'init)
