@@ -54,6 +54,10 @@
 
 # 2 UI
 
+## 2.0 Frame (done)
+- No menu bar, tool bar or scroll bars (set in `early-init.el`, no flash at startup)
+- macOS GUI keeps its menu bar: it lives in the system top bar and takes no frame space
+
 ## 2.1 Theme and font (done)
 - Theme: ef-themes, `ef-autumn`
 - GUI font: JetBrainsMono Nerd Font (TUI uses the terminal's font)
