@@ -85,6 +85,7 @@
 
 ## 2.6 Tab bar (done)
 - `tab-bar-mode` (one tab per window layout)
+- macOS: Cmd-W closes the current tab; with one tab, closes the current buffer
 
 ## 2.7 Dim inactive windows (done)
 - dimmer.el
@@ -186,7 +187,7 @@ Built-in tree-sitter modes unless noted.
 | JSON | json-ts-mode | vscode-json-language-server | | |
 | YAML | yaml-ts-mode | yaml-language-server | | |
 | Bash | bash-ts-mode | bash-language-server | | |
-| Markdown | markdown-ts-mode (new in Emacs 31) | | | |
+| Markdown | markdown-mode (package; gfm-mode for READMEs). Not markdown-ts-mode: experimental, can crash | | | |
 | SQL | sql-mode | | | |
 | Rust | rust-ts-mode | rust-analyzer | codelldb | |
 

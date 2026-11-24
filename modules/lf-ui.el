@@ -73,6 +73,17 @@ Animated in the GUI, instant in TUI."
 
 (tab-bar-mode 1)
 
+(defun lf-close-tab-or-buffer ()
+  "Close the current tab; with only one tab, close the current buffer."
+  (interactive)
+  (if (> (length (tab-bar-tabs)) 1)
+      (tab-bar-close-tab)
+    (kill-current-buffer)))
+
+;; macOS: Cmd-W closes a tab like in a browser, instead of the whole frame.
+(when (eq system-type 'darwin)
+  (keymap-global-set "s-w" #'lf-close-tab-or-buffer))
+
 ;;;; Dim inactive windows
 
 (use-package dimmer

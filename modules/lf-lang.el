@@ -6,8 +6,13 @@
 
 ;;; Code:
 
-;; Markdown: built-in tree-sitter mode (Emacs 31) has no file mapping yet.
-(add-to-list 'auto-mode-alist '("\\.md\\'" . markdown-ts-mode))
+;; Markdown.  Not Emacs 31's markdown-ts-mode: it's experimental, isn't
+;; autoloaded, and its grammar can crash Emacs (see its Commentary).
+(use-package markdown-mode
+  :ensure t
+  ;; Entries are prepended, so the README rule goes last to win.
+  :mode (("\\.md\\'" . markdown-mode)
+         ("README\\.md\\'" . gfm-mode)))     ; GitHub-flavored for READMEs
 
 ;; ERB templates.
 (use-package web-mode
