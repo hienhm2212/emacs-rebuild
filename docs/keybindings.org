@@ -1,0 +1,223 @@
+#+title: Little Fox Emacs: Keybindings
+#+startup: overview
+
+Keys set by this config, plus the built-in keys you need every day.
+Leader is =C-c=.  Press any prefix (=C-c=, =C-x p=, ...) and wait: which-key
+shows what comes next.  =C-h B= lists every binding (Embark).
+
+* Essentials
+| Key           | Action                                |
+|---------------+---------------------------------------|
+| =C-g=         | Cancel anything                       |
+| =C-x C-f=     | Open file                             |
+| =C-x C-s=     | Save                                  |
+| =C-x b=       | Switch buffer (also recent files)     |
+| =C-x k=       | Close buffer                          |
+| =C-/= / =C-?= | Undo / redo                           |
+| =C-w= / =M-w= | Cut / copy                            |
+| =C-y= / =M-y= | Paste / pick from clipboard history   |
+| =s-w= (macOS) | Close tab; with one tab, close buffer |
+| =M-x=         | Run any command                       |
+
+* Moving around
+| Key           | Action                                        |
+|---------------+-----------------------------------------------|
+| =C-v= / =M-v= | Half-page down / up (like nvim =C-d= / =C-u=) |
+| =C-c j=       | Avy: type a few chars, jump to them           |
+| =M-g g=       | Go to line                                    |
+| =M-g i=       | Jump to a definition in this file (imenu)     |
+| =M-s l=       | Search lines in this buffer                   |
+| =M-s r=       | Ripgrep in the project                        |
+| =C-x C-j=     | Dired at the current file                     |
+
+* Windows and tabs
+| Key                     | Action                           |
+|-------------------------+----------------------------------|
+| =C-x 2= / =C-x 3=       | Split below / right              |
+| =C-x o=                 | Next window                      |
+| =C-x 0= / =C-x 1=       | Close this window / close others |
+| =C-x t 2=               | New tab                          |
+| =C-x t 0=               | Close tab                        |
+| =C-<tab>= / =C-S-<tab>= | Next / previous tab (GUI)        |
+| =C-x t o= / =C-x t O=   | Next / previous tab (also TUI)   |
+| =C-x t RET=             | Switch tab by name               |
+| =C-x t r=               | Rename tab                       |
+
+* Editing
+| Key                   | Action                                       |
+|-----------------------+----------------------------------------------|
+| =M-<up>= / =M-<down>= | Move line or region                          |
+| =C-c d=               | Duplicate line or region                     |
+| =C-c m l=             | Multiple cursors: one per line in the region |
+| =C-c m n= / =C-c m p= | Multiple cursors: next / previous match      |
+| =C-c m a=             | Multiple cursors: all matches                |
+| =TAB=                 | Expand snippet, else indent, else complete   |
+| =M-$=                 | Correct the word at point (spell check)      |
+
+* Completion
+** Minibuffer (Vertico)
+| Key           | Action                                              |
+|---------------+-----------------------------------------------------|
+| =C-n= / =C-p= | Next / previous candidate                           |
+| =RET=         | Choose                                              |
+| =SPC=         | Separate words: match them in any order (Orderless) |
+| =C-.=         | Actions on the candidate (Embark; =C-c x= in TUI)   |
+
+** In the buffer (Corfu popup)
+| Key           | Action                           |
+|---------------+----------------------------------|
+| =C-n= / =C-p= | Next / previous candidate        |
+| =TAB=         | Complete the common part         |
+| =RET=         | Insert                           |
+| =M-SPC=       | Separator, to type a second word |
+| =M-t=         | Toggle the doc popup             |
+| =C-g=         | Close                            |
+
+* Act on things, bulk edit (Embark)
+| Key             | Action                                          |
+|-----------------+-------------------------------------------------|
+| =C-.= / =C-c x= | Action menu for the thing at point or candidate |
+| =C-;=           | Most likely action, directly                    |
+| =C-h B=         | List all bindings                               |
+
+Edit a search result in every file at once:
+1. =M-s r= and type the search
+2. =C-.= then =E= (export to a grep buffer)
+3. =C-c C-p= to make it editable, edit the lines
+4. =C-c C-c= to save all files (=C-c C-k= to cancel)
+
+* Programming
+** LSP (Eglot), leader =C-c e=
+| Key       | Action                     |
+|-----------+----------------------------|
+| =C-c e r= | Rename symbol              |
+| =C-c e a= | Code actions (quick fixes) |
+| =C-c e f= | Format buffer              |
+| =C-c e n= | Next error                 |
+| =C-c e p= | Previous error             |
+| =C-c e l= | List errors in this buffer |
+| =C-h .=   | Full docs at point         |
+
+** Definitions (xref)
+| Key   | Action           |
+|-------+------------------|
+| =M-.= | Go to definition |
+| =M-?= | Find references  |
+| =M-,= | Go back          |
+
+** Projects (=C-x p=)
+| Key       | Action                  |
+|-----------+-------------------------|
+| =C-x p p= | Switch project          |
+| =C-x p f= | Find file in project    |
+| =C-x p b= | Project buffers         |
+| =C-x p g= | Find regexp in project  |
+| =C-x p c= | Compile / run a command |
+| =C-x p e= | Eshell in project root  |
+
+** Debugger (dape), prefix =C-x C-a=
+| Key                     | Action               |
+|-------------------------+----------------------|
+| =C-x C-a d=             | Start debugging      |
+| =C-x C-a b=             | Toggle breakpoint    |
+| =C-x C-a c=             | Continue             |
+| =C-x C-a n= / =s= / =o= | Step over / in / out |
+| =C-x C-a x=             | Evaluate expression  |
+| =C-x C-a w=             | Watch expression     |
+| =C-x C-a R=             | REPL                 |
+| =C-x C-a r=             | Restart              |
+| =C-x C-a Q=             | Quit                 |
+
+** Languages
+| Key               | Where        | Action                     |
+|-------------------+--------------+----------------------------|
+| =C-c C-t t= / =f= | Go           | Test at point / this file  |
+| =C-c , v= / =s=   | Ruby (rspec) | Spec file / spec at point  |
+| =C-c C-s=         | Ruby         | Start irb / rails console  |
+| =C-j=             | HTML, ERB    | Expand Emmet abbreviation  |
+| =C-c C-r C-r=     | Org (verb)   | Send HTTP request at point |
+
+* Git
+| Key             | Action                                 |
+|-----------------+----------------------------------------|
+| =C-x g=         | Magit status                           |
+| =N=             | (in Magit) Forge: issues and PRs       |
+| =C-x v [= / =]= | Previous / next changed hunk (diff-hl) |
+| =C-x v *=       | Show the hunk at point                 |
+| =C-x v n=       | Revert the hunk at point               |
+
+* Files (Dired)
+| Key             | Action                                 |
+|-----------------+----------------------------------------|
+| =RET= / =^=     | Open / go up                           |
+| =TAB= / =S-TAB= | Expand folder in place / cycle depth   |
+| =(=             | Show or hide details                   |
+| =+=             | New folder                             |
+| =C= / =R= / =D= | Copy / rename-move / delete (to trash) |
+| =m= / =u=       | Mark / unmark                          |
+| =C-x C-q=       | Edit names as text; =C-c C-c= applies  |
+
+* Remote files (TRAMP)
+| Open                           | Meaning                   |
+|--------------------------------+---------------------------|
+| =/ssh:host:/path=              | File on a server          |
+| =/sudo::/etc/hosts=            | Local file as root        |
+| =/ssh:host\vert{}sudo::/etc/x= | Server file as root       |
+| =C-x x @=                      | Re-open this file as root |
+
+* Terminal
+| Key               | Action                       |
+|-------------------+------------------------------|
+| =C-c t=           | Terminal (eat)               |
+| =M-x eat-project= | Terminal in the project root |
+
+* Org
+** Global
+| Key       | Action                            |
+|-----------+-----------------------------------|
+| =C-c a=   | Agenda menu                       |
+| =C-c a d= | Today: inbox, today, next actions |
+| =C-c c=   | Capture                           |
+| =C-c l=   | Store a link to here              |
+
+** Capture (=C-c c= then)
+| Key | Template                                 |
+|-----+------------------------------------------|
+| =t= | Task, into the inbox                     |
+| =j= | Jira ticket, into tasks.org > Maintainer |
+| =d= | Devlog entry, journal.org for today      |
+| =m= | Meeting, journal.org for today           |
+| =n= | Denote note                              |
+
+In a capture: =C-c C-c= save, =C-c C-k= cancel, =C-c C-w= save and refile.
+
+** In Org files
+| Key           | Action                                     |
+|---------------+--------------------------------------------|
+| =C-c C-t=     | Change state (TODO, NEXT, WAIT, DONE, ...) |
+| =C-c C-s=     | Schedule                                   |
+| =C-c C-d=     | Deadline                                   |
+| =C-c C-w=     | Refile into tasks.org                      |
+| =C-c C-x C-a= | Archive                                    |
+| =C-c C-c=     | Run code block / toggle checkbox / tags    |
+| =C-c C-l=     | Insert link (=jira:OPS-123= for tickets)   |
+| =C-c C-o=     | Open link at point                         |
+
+** Notes (Denote), leader =C-c n=
+| Key       | Action                |
+|-----------+-----------------------|
+| =C-c n n= | New note              |
+| =C-c n f= | Find note             |
+| =C-c n g= | Search inside notes   |
+| =C-c n l= | Insert link to a note |
+| =C-c n b= | Backlinks             |
+
+* Help
+| Key     | Action                          |
+|---------+---------------------------------|
+| =C-h f= | Describe function (helpful)     |
+| =C-h v= | Describe variable (helpful)     |
+| =C-h k= | What does this key do (helpful) |
+| =C-h x= | Describe command (helpful)      |
+| =C-h B= | All bindings                    |
+| =C-h n= | Emacs NEWS                      |
